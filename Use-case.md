@@ -1,3 +1,5 @@
+![Макет Use-Case](https://github.com/moevm/nosql2h22-math/blob/main/wiki/images/Use-Case.png)
+
 # Сценарии использования продукта
 
 ### Соглашения:
