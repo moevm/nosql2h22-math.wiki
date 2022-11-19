@@ -57,7 +57,7 @@ Class {
 ## Log 
 ```
 Log {
-    role       : String,    // Роль пользователя, чье действие было зафиксированно
+    role       : String,    // Роль пользователя, чье действие было зафиксировано
     role_id    : ObjectId,  // идентификатор пользователя, чье действие было зафиксировано          
     action     : String,    // Содержание действия     
     log_level  : String,    // уровень логирования (FINEST/DEBUG/INFO/WARNING/ERROR/CRITICAL)
