@@ -33,7 +33,7 @@ Attempt {
 
 ## Teacher 
 ```
-Student {
+Teacher {
     mail      : String,        // почта = идентификатор пользователя при входе
     password  : String,        // Хеш-пароля         
     first_name: String,        // Имя     
@@ -48,7 +48,7 @@ Class {
     title     : String,        // Название класса
     students  : [ObjectId],    // Учащиеся, относящиеся к классу         
     teachers  : [ObjectId],    // Преподаватели, ответственные за класс
-    homeworks : [ObjectId],    // задания, заданные классы для выполнения  
+    homeworks : [ObjectId],    // задания, заданные классу для выполнения  
 }
 ```
 
