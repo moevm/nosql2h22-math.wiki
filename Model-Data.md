@@ -37,7 +37,6 @@ User {
 Progress {
     _id   : ObjectId
     issue : Issue,
-    count : int,
     done  : int
 }
 ```
