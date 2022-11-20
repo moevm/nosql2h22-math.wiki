@@ -11,10 +11,10 @@ Class {
 
 // sub-document
 issue {
-    _id     : ObjectId,     
-    type    : [String],      // Тип задания (сложение, сложение и умножение)    
-    count   : String         // Колличество заданий данного типа
-    deadline: Data           // Срок задания
+    _id      : ObjectId,     
+    type     : [String],      // Тип задания (сложение, сложение и умножение)    
+    count    : String         // Колличество заданий данного типа
+    deadline : Data           // Срок задания
 }
 ```
 
