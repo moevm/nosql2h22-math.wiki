@@ -6,8 +6,9 @@ Class {
     title     : String,      // Название класса
     students  : [User],      // Учащиеся, относящиеся к классу         
     teachers  : [User],      // Преподаватели, ответственные за класс
-    homeworks : [Homeworks]    // задания, выданные классу для выполнения  
+    homeworks : [Homeworks]  // задания, выданные классу для выполнения  
 }
+
 // sub-document
 Homeworks {
    issue    : [Issue],
@@ -16,9 +17,9 @@ Homeworks {
 
 // sub-document
 Issue {
-    _id      : ObjectId,     
-    type     : [String],      // Тип задания (сложение, сложение и умножение)    
-    count    : String,        // Колличество заданий данного типа
+    _id    : ObjectId,     
+    type   : [String],      // Тип задания (сложение, сложение и умножение)    
+    count  : String,        // Колличество заданий данного типа
 }
 ```
 
@@ -26,19 +27,19 @@ Issue {
 ```
 User {
     _id       : ObjectId, 
-    mail      : String,        // почта = идентификатор пользователя при входе
-    password  : String,        // Хеш-пароля         
-    first_name: String,        // Имя     
-    last_name : String,        // Фамилия  
-    role      : String,        // Роль пользователя
-    task      : [Task],        // задания, в которых учащийся проявил активность 
-    logs      : [Log],         // записями о событиях пользователя
-    classes   : [ObjectId]     // К каким классам принадлежит учащийся
-    progress  : [[Progress]]     // Статистика по выполению домашних заданий 
+    mail      : String,                 // почта = идентификатор пользователя при входе
+    password  : String,                 // Хеш-пароля         
+    first_name: String,                 // Имя     
+    last_name : String,                 // Фамилия  
+    role      : String,                 // Роль пользователя
+    task      : [Task],                 // задания, в которых учащийся проявил активность 
+    logs      : [Log],                  // записями о событиях пользователя
+    classes   : [ObjectId]              // К каким классам принадлежит учащийся
+    progress  : [Progress_by_issue]     // Статистика по выполению домашних заданий 
 }
 
 // sub-document
-Progress {
+Progress_by_issue {
     _id   : ObjectId
     issue : Issue,
     done  : int
