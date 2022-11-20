@@ -2,6 +2,7 @@
 ## Class 
 ```
 Class {
+    _id       : ObjectId, 
     title     : String,    // Название класса
     students  : [User],    // Учащиеся, относящиеся к классу         
     teachers  : [User],    // Преподаватели, ответственные за класс
@@ -13,6 +14,7 @@ Class {
 ## User
 ```
 User {
+    _id       : ObjectId, 
     mail      : String,        // почта = идентификатор пользователя при входе
     password  : String,        // Хеш-пароля         
     first_name: String,        // Имя     
@@ -26,6 +28,7 @@ User {
 ## Task
 ```
 Task {
+    _id           : ObjectId, 
     info          : String,             // Текст задания  
     solution      : String,             // Эталон решения
     type          : [String],           // Тема задания, к которому относится данная задача
@@ -35,14 +38,16 @@ Task {
 
 // sub-document
 Attempt {
-    status : String,   // Резульат решение (правильное, неправильное)    
-    text   : String    // Текст попытки решения
+    _id    : ObjectId,     
+    status : String,     // Резульат решение (правильное, неправильное)    
+    text   : String      // Текст попытки решения
 }
 ```
 
 ## Log 
 ```
 Log {
+    _id        : ObjectId 
     role       : String,    // Роль пользователя, чье действие было зафиксировано
     role_id    : ObjectId,  // идентификатор пользователя, чье действие было зафиксировано          
     action     : String,    // Содержание действия     
