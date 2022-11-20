@@ -3,21 +3,22 @@
 ```
 Class {
     title     : String,       // Название класса
-    students  : [Student],    // Учащиеся, относящиеся к классу         
-    teachers  : [Teacher],    // Преподаватели, ответственные за класс
+    students  : [User],    // Учащиеся, относящиеся к классу         
+    teachers  : [User],    // Преподаватели, ответственные за класс
     homeworks : [Task]        // задания, выданные классу для выполнения  
 }
 ```
 
 
-## Student
+## User
 ```
-Student {
+User {
     mail      : String,        // почта = идентификатор пользователя при входе
     password  : String,        // Хеш-пароля         
     first_name: String,        // Имя     
     last_name : String,        // Фамилия  
-    tasks     : [Task]         // задания, в которых учащийся проявил активность 
+    tasks     : [Task],        // задания, в которых учащийся проявил активность 
+    logs      : [Log]          // 
 }
 ```
 
@@ -39,17 +40,6 @@ Attempt {
 }
 ```
 
-## Teacher 
-```
-Teacher {
-    mail      : String,        // почта = идентификатор пользователя при входе
-    password  : String,        // Хеш-пароля         
-    first_name: String,        // Имя     
-    last_name : String,        // Фамилия  
-}
-```
-
-
 ## Log 
 ```
 Log {
@@ -60,12 +50,6 @@ Log {
     timestamps : Date       // Временная метка
 }
 ```
-## Admin 
-```
-Admin {
-    mail      : String,        // почта = идентификатор пользователя при входе
-    password  : String,        // Хеш-пароля         
-}
-```
+
 
 
