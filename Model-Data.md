@@ -2,10 +2,10 @@
 ## Class 
 ```
 Class {
-    title     : String,        // Название класса
+    title     : String,       // Название класса
     students  : [Student],    // Учащиеся, относящиеся к классу         
     teachers  : [Teacher],    // Преподаватели, ответственные за класс
-    homeworks : [Task]     // задания, выданные классу для выполнения  
+    homeworks : [Task]        // задания, выданные классу для выполнения  
 }
 ```
 
@@ -17,7 +17,7 @@ Student {
     password  : String,        // Хеш-пароля         
     first_name: String,        // Имя     
     last_name : String,        // Фамилия  
-    tasks      : [Task]     // задания, в которых учащийся проявил активность 
+    tasks     : [Task]         // задания, в которых учащийся проявил активность 
 }
 ```
 
@@ -29,7 +29,7 @@ Task {
     solution      : String,             // Эталон решения
     type          : [String],           // Тема задания, к которому относится данная задача
     current_status: String,             // Состояние задания (решено, в процессе, не решено) 
-    attempt       : [Attempt]    // Попытки решения
+    attempt       : [Attempt]           // Попытки решения
 }    
 
 // sub-document
@@ -69,7 +69,3 @@ Admin {
 ```
 
 
-
-
-
-__
