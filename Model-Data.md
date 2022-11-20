@@ -11,6 +11,7 @@ Class {
 
 // sub-document
 Homeworks {
+   _id      : ObjectId,
    issue    : [Issue],
    deadline : Date           // Срок задания
 } 
