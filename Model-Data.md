@@ -10,7 +10,7 @@ Class {
 }
 // sub-document
 Homeworks {
-   issue   : [Issue],
+   issue    : [Issue],
    deadline : Date           // Срок задания
 } 
 
