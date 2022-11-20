@@ -32,8 +32,9 @@ User {
     classes   : [ObjectId]     // К каким классам принадлежит учащийся
     progress  : Progress 
 }
+
 // sub-document
-Progress : {
+Progress {
     issue :Issue,
     count :int,
     done  :int
