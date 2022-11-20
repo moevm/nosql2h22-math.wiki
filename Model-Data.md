@@ -48,7 +48,7 @@ Class {
     title     : String,        // Название класса
     students  : [ObjectId],    // Учащиеся, относящиеся к классу         
     teachers  : [ObjectId],    // Преподаватели, ответственные за класс
-    homeworks : [ObjectId],    // задания, выданные классу для выполнения  
+    homeworks : [ObjectId]     // задания, выданные классу для выполнения  
 }
 ```
 
@@ -61,7 +61,7 @@ Log {
     role_id    : ObjectId,  // идентификатор пользователя, чье действие было зафиксировано          
     action     : String,    // Содержание действия     
     log_level  : String,    // уровень логирования (FINEST/DEBUG/INFO/WARNING/ERROR/CRITICAL)
-    timestamps : Date,      // Временная метка
+    timestamps : Date       // Временная метка
 }
 ```
 ## Admin 
