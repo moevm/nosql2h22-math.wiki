@@ -27,16 +27,16 @@ Issue {
 ## User
 ```
 User {
-    _id       : ObjectId, 
-    mail      : String,                 // почта = идентификатор пользователя при входе
-    password  : String,                 // Хеш-пароля         
-    first_name: String,                 // Имя     
-    last_name : String,                 // Фамилия  
-    role      : String,                 // Роль пользователя
-    task      : [Task],                 // задания, в которых учащийся проявил активность 
-    logs      : [Log],                  // записями о событиях пользователя
-    classes   : [ObjectId]              // К каким классам принадлежит учащийся
-    progress  : [Progress_by_issue]     // Статистика по выполению домашних заданий 
+    _id         : ObjectId, 
+    mail        : String,                 // почта = идентификатор пользователя при входе
+    password    : String,                 // Хеш-пароля         
+    first_name  : String,                 // Имя     
+    last_name   : String,                 // Фамилия  
+    role        : String,                 // Роль пользователя
+    task        : [Task],                 // задания, в которых учащийся проявил активность 
+    action_story: [Action_story],         // записями о событиях пользователя
+    classes     : [ObjectId],             // К каким классам принадлежит учащийся
+    progress    : [Progress_by_issue]     // Статистика по выполению домашних заданий 
 }
 
 // sub-document
@@ -67,13 +67,13 @@ Attempt {
 
 ## Log 
 ```
-Log {
+Action_story {
     _id        : ObjectId 
     role       : String,    // Роль пользователя, чье действие было зафиксировано
     role_id    : ObjectId,  // идентификатор пользователя, чье действие было зафиксировано          
     action     : String,    // Содержание действия     
     log_level  : String,    // уровень логирования (FINEST/DEBUG/INFO/WARNING/ERROR/CRITICAL)
-    timestamps : Date       // Временная метка
+    timestamp  : Date       // Временная метка
 }
 ```
 
