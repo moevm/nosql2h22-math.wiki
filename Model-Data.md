@@ -6,10 +6,16 @@ Class {
     title     : String,      // Название класса
     students  : [User],      // Учащиеся, относящиеся к классу         
     teachers  : [User],      // Преподаватели, ответственные за класс
-    homeworks : [[Task]]     // задания, выданные классу для выполнения  
+    homeworks : [[issue]]    // задания, выданные классу для выполнения  
+}
+
+// sub-document
+issue {
+    _id    : ObjectId,     
+    type   : String,      // Тип задания    
+    count  : String       // Колличество заданий данного типа
 }
 ```
-
 
 ## User
 ```
