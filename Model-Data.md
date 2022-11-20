@@ -6,15 +6,19 @@ Class {
     title     : String,      // Название класса
     students  : [User],      // Учащиеся, относящиеся к классу         
     teachers  : [User],      // Преподаватели, ответственные за класс
-    homeworks : [[Issue]]    // задания, выданные классу для выполнения  
+    homeworks : [Homeworks]    // задания, выданные классу для выполнения  
 }
+// sub-document
+Homeworks {
+   issue   : [Issue],
+   deadline : Date           // Срок задания
+} 
 
 // sub-document
 Issue {
     _id      : ObjectId,     
     type     : [String],      // Тип задания (сложение, сложение и умножение)    
-    count    : String,         // Колличество заданий данного типа
-    deadline : Date           // Срок задания
+    count    : String,        // Колличество заданий данного типа
 }
 ```
 
