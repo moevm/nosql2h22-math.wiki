@@ -32,12 +32,13 @@ User {
     classes   : [ObjectId]     // К каким классам принадлежит учащийся
     work      : [work]
 }
-```
+
 // sub-document
 work {
     issue: issue
     task : [task]
 }
+```
 
 ## Task
 ```
