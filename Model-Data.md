@@ -35,9 +35,10 @@ User {
 
 // sub-document
 Progress {
-    issue :Issue,
-    count :int,
-    done  :int
+    _id   : ObjectId
+    issue : Issue,
+    count : int,
+    done  : int
 }
 ```
 ## Task
