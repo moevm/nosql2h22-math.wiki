@@ -25,6 +25,7 @@ User {
     password  : String,        // Хеш-пароля         
     first_name: String,        // Имя     
     last_name : String,        // Фамилия  
+    role      : String         // Роль пользователя
     tasks     : [Task],        // задания, в которых учащийся проявил активность 
     logs      : [Log]          // записями о событиях пользователя
 }
