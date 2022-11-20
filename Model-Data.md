@@ -1,4 +1,13 @@
 Модель данных
+## Class 
+```
+Class {
+    title     : String,        // Название класса
+    students  : [Student],    // Учащиеся, относящиеся к классу         
+    teachers  : [Teacher],    // Преподаватели, ответственные за класс
+    homeworks : [Task]     // задания, выданные классу для выполнения  
+}
+```
 
 
 ## Student
@@ -8,8 +17,7 @@ Student {
     password  : String,        // Хеш-пароля         
     first_name: String,        // Имя     
     last_name : String,        // Фамилия  
-    class     : [ObjectId],    // Классы, в которые входит учащийся
-    task      : [ObjectId]     // задания, в которых учащийся проявил активность 
+    tasks      : [Task]     // задания, в которых учащийся проявил активность 
 }
 ```
 
@@ -21,7 +29,7 @@ Task {
     solution      : String,             // Эталон решения
     type          : [String],           // Тема задания, к которому относится данная задача
     current_status: String,             // Состояние задания (решено, в процессе, не решено) 
-    attempt       : [object Attempt]    // Попытки решения
+    attempt       : [Attempt]    // Попытки решения
 }    
 
 // sub-document
@@ -38,20 +46,8 @@ Teacher {
     password  : String,        // Хеш-пароля         
     first_name: String,        // Имя     
     last_name : String,        // Фамилия  
-    class     : [ObjectId]     // Классы, за которые отвечает преподаватель
 }
 ```
-
-## Class 
-```
-Class {
-    title     : String,        // Название класса
-    students  : [ObjectId],    // Учащиеся, относящиеся к классу         
-    teachers  : [ObjectId],    // Преподаватели, ответственные за класс
-    homeworks : [ObjectId]     // задания, выданные классу для выполнения  
-}
-```
-
 
 
 ## Log 
@@ -76,3 +72,4 @@ Admin {
 
 
 
+__
