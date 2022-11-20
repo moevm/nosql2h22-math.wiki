@@ -6,15 +6,15 @@ Class {
     title     : String,      // Название класса
     students  : [User],      // Учащиеся, относящиеся к классу         
     teachers  : [User],      // Преподаватели, ответственные за класс
-    homeworks : [[issue]]    // задания, выданные классу для выполнения  
+    homeworks : [[Issue]]    // задания, выданные классу для выполнения  
 }
 
 // sub-document
-issue {
+Issue {
     _id      : ObjectId,     
     type     : [String],      // Тип задания (сложение, сложение и умножение)    
-    count    : String         // Колличество заданий данного типа
-    deadline : Data           // Срок задания
+    count    : String,         // Колличество заданий данного типа
+    deadline : Date           // Срок задания
 }
 ```
 
@@ -27,19 +27,17 @@ User {
     first_name: String,        // Имя     
     last_name : String,        // Фамилия  
     role      : String,        // Роль пользователя
-    tasks     : [Task],        // задания, в которых учащийся проявил активность 
+    task      : [Task],        // задания, в которых учащийся проявил активность 
     logs      : [Log],         // записями о событиях пользователя
     classes   : [ObjectId]     // К каким классам принадлежит учащийся
-    work      : [work]
+    progress  : Progress 
 }
-
 // sub-document
-work {
-    issue: issue
-    task : [task]
+Progress : {
+    issue :Issue,
+    count :int,
+    done  :int
 }
-```
-
 ## Task
 ```
 Task {
