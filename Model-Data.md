@@ -36,20 +36,14 @@ User {
     task        : [Task],                 // задания, в которых учащийся проявил активность 
     action_story: [Action_story],         // записями о событиях пользователя
     classes     : [ObjectId],             // К каким классам принадлежит учащийся
-    progress    : [Progress_by_issue]     // Статистика по выполению домашних заданий 
 }
 
-// sub-document
-Progress_by_issue {
-    _id   : ObjectId
-    issue : Issue,
-    done  : int
-}
 ```
 ## Task
 ```
-Task {
+Task {   
     _id           : ObjectId, 
+    _id_issue     : ObjectId            // Идентификатор темы (подпункт homework)
     info          : String,             // Текст задания  
     solution      : String,             // Эталон решения
     type          : [String],           // Тема задания, к которому относится данная задача
