@@ -143,8 +143,26 @@ Class и Homework имеют тип связи "многие ко многим".
 Фактической объём документа Log: $228$ байт.
 
 ## Избыточность модели
+Пусть $N_{classes}$ - число классов.
+В каждом классе: $N_{members} = 15$ участников, $N_{homeworks} = 10$ домашних заданий. У каждого участника: $N_{history} = 20$ действий и $N_{tasks} = 20$ решённых задач, в каждой из которых по $N_{categories_t} = 3$ категории и $N_{attempts} = 2$ попытки. У каждого домашнего задания: $N_{tasks_h} = 3$ пункта, в каждом из которых $N_{categories_h} = 3$ категории. Число системных логов $N_{logs} = 100$.
+
+Чистый объём данных: $V_{clear} = N_{classes} \cdot (30 + N_{members} \cdot ((173 + 258 \cdot N_{history}) + N_{tasks} \cdot (32 + 14 \cdot N_{categories_t} + 31 \cdot N_{attempts})) + N_{homeworks} \cdot (16 + N_{tasks_h} \cdot (14 \cdot N_{categories_h} + 4))) +$
+
+$+ 216 \cdot N_{logs} = 122365 \cdot N_{classes} + 21600$ байт.
+
+Фактический объём данных: $V_{real} = N_{classes} \cdot ((42 + 12 \cdot N_{members} + 12 \cdot N_{homeworks}) + N_{members} \cdot ((185 + 12 \cdot N_{tasks} + 258 \cdot N_{history}) + N_{tasks} \cdot (44 + 14 \cdot N_{categories_t} + 31 \cdot N_{attempts})) +$
+
+$+ N_{homeworks} \cdot (28 + N_{tasks_h} \cdot (14 \cdot N_{categories_h} + 4))) + 228 \cdot N_{logs} = 130177 \cdot N_{classes} + 22800$ байт.
+
+Избыточность: $\frac{V_{real}}{V_{clear}} = \frac{130177 \cdot N_{classes} + 22800}{122365 \cdot N_{classes} + 21600} = 1 + \frac{7812 \cdot N_{classes} + 1200}{122365 \cdot N_{classes} + 21600}$
+
 
 ## Направление роста модели при увеличении количества объектов каждой сущности
+В результате анализа модели данных был получен вывод, что направление роста модели - линейное.
+
+
+
+
 
 ## Примеры запросов к модели для выполнения сценариев
 
