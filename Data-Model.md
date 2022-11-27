@@ -537,6 +537,8 @@ const result = await schema.logs.find({'level': {$in: filter}})
 Чистый объём на одну запись: $259$ байт.
 
 ## Расчёт избыточности модели
-Используем обозначения для количества данных каждого типа из аналогичного [пункта](https://github.com/moevm/nosql2h22-math/wiki/Data-Model#%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8) для нереляционной БД. Оттуда же возьмём предполагаемые значения переменных.
+Используем обозначения для количества данных каждого типа из аналогичного [пункта](https://github.com/moevm/nosql2h22-math/wiki/Data-Model#%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8) для нереляционной БД. Оттуда же возьмём предполагаемые значения переменных. К тому же пусть $N_{teachers}$ ‒ число зарегистрированных в системе учителей, и пусть учителей вчетверо меньше, чем классов.
 
-Фактический объём всей БД равен $N_{classes} \cdot ()$
+Фактический объём всей БД равен 
+$164 \cdot N_{members} \cdot N_{classes} + 12 \cdot N_{members} \cdot N_{classes} + 8 \cdot N_{teachers} + 38 \cdot N_{classes} + 20 \cdot N_{classes} \cdot N_{homeworks} + 12 \cdot N_{classes} \cdot N_{homeworks} + 16 \cdot N_{classes} \cdot N_{homeworks} \cdot N_{tasks_h} + $
+$+ 45 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} + 21 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} \cdot N_{attempts} + 12 \cdot N_{classes} \cdot N_{homeworks} \cdot N_{tasks_h} + 267 \cdot N_{history} + 267 \cdot N_{logs}$
