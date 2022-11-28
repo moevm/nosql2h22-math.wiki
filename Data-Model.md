@@ -546,3 +546,104 @@ $+ 45 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} + 21 \cdot N_{classes}
 Чистый объём БД равен
 $160 \cdot N_{members} \cdot N_{classes} + 30 \cdot N_{classes} + 16 \cdot N_{classes} \cdot N_{homeworks} + 8 \cdot N_{classes} \cdot N_{homeworks} \cdot N_{tasks_h} + 37 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} +$
 $+ 12 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} \cdot N_{attempts} + 259 \cdot N_{history} \cdot N_{members} \cdot n_{classes} + 259 \cdot N_{logs}$ байт. С учётом предполагаемых соотношений переменных размер БД равен $98830 \cdot N_{classes} + 25900$ байт.
+
+Избыточность модели равна $\cfrac{110040 N_{classes} + 26700}{98830 N_{classes} + 25900} = 1 + \cfrac{1121 N_{classes} + 80}{9883 N_{classes} + 2590}$.
+
+## Направление роста модели при увеличении количества объектов каждой сущности
+Как можно видеть из выражений размера модели от количества данных, при увеличении количества объектов каждой отдельной сущности размер БД увеличивается линейно.
+
+## Примеры запросов к БД
+
+### Восстановление задания при авторизации (@id = id ученика):
+```sql
+SELECT task_text FROM Task JOIN Pupil ON Pupil.id = Task.pupil_id WHERE pupil_id = @id AND status = "PRG";
+```
+
+### Вставка попытки решения:
+```sql
+INSERT INTO Solution (task_id, answer, verdict)
+SELECT task_id FROM Task ORDER BY creation_time DESC LIMIT 1, 42, 1;
+```
+
+### Создание нового задания (@now – текущее время; @deadline – отметка времени дедлайна):
+```sql
+INSERT INTO Homework (creation_time, deadline)
+VALUES (@now, @deadline);
+
+INSERT INTO Homework_section (homework_id, count, addition_enabled, subtraction_enabled, multiplication_enabled, division_enabled)
+SELECT id FROM Homework WHERE creation_time = @now AND deadline = @deadline ORDER BY id DESC LIMIT 1,
+20, 0, 1, 1, 0;
+```
+
+### Получение всех учеников класса (@id = id класса):
+```sql
+SELECT * FROM User JOIN Pupil ON User.id = Pupil.user_id WHERE class_id = @id;
+```
+
+### Удаление класса (@id = id класса):
+```sql
+# Для class_id в Homework_to_class настроен параметр ON DELETE CASCADE;
+# Для homework_id в Homework_section настроен параметр ON DELETE CASCADE;
+
+DELETE FROM Class
+WHERE id = @id;
+
+DELETE FROM Homework
+WHERE id NOT IN
+(SELECT DISTINCT Homework.id FROM
+Homework JOIN Homework_to_class ON Homework.id = Homework_to_class.homework_id);
+```
+
+### Получение примеров, решённых во время активности задания(@id = id задания):
+```sql
+SELECT * FROM Task
+JOIN Solution 
+ON Task.id = Solution.task_id JOIN Homework_section_to_solution ON Homework_section_to_solution.solution_id = Solution.id JOIN Homework_section ON Homework_section_to_solution.section_id = Homework_section.id JOIN Homework ON Homework_section.homework_id = Homework.id
+WHERE Homework.id = @id AND DATEDIFF(millisecond, Solution.submission_time, Homework.deadline) < 0 AND DATEDIFF(millisecond, Solution.submission_time, Homework.creation_date) > 0 AND Solution.verdict = "PASS";
+```
+
+### Создание нового пользователя (Ученик):
+```sql
+INSERT INTO User (email, password, first_name, last_name) VALUES ("john.doe@example.com", "2dfd511684ac00b8", "John", "Doe");
+
+INSERT INTO Pupil (user_id)
+SELECT id FROM User WHERE email = "john.doe@example.com" AND password = "2dfd511684ac00b8" AND first_name = "John" AND last_name = "Doe" ORDER BY id DESC LIMIT 1;
+```
+
+### Создание нового пользователя (Учитель):
+```sql
+INSERT INTO User (email, password, first_name, last_name) VALUES ("john.doe@example.com", "2dfd511684ac00b8", "John", "Doe");
+
+INSERT INTO Teacher (user_id)
+SELECT id FROM User WHERE email = "john.doe@example.com" AND password = "2dfd511684ac00b8" AND first_name = "John" AND last_name = "Doe" ORDER BY id DESC LIMIT 1;
+```
+
+### Получение пользователя по адресу почты (@email – почтовый адрес):
+```sql
+SELECT * FROM User where email = @email;
+```
+
+### Добавление ученика в класс (@class – id класса, @pupil – id ученика):
+```sql
+UPDATE Pupil
+SET class_id = @class
+WHERE id = @pupil;
+```
+
+### Получение истории действий пользователя (@id - id пользователя):
+```sql
+SELECT * FROM Log
+WHERE user_id = @id;
+```
+
+### Получение истории действий всех пользователей:
+```sql
+SELECT * FROM Log
+WHERE user_id IS NOT NULL;
+```
+
+### Фильтрация системных логов по уровням логирования ("DEBUG", "INFO"):
+```sql
+SELECT * FROM Log
+WHERE user_id IS NULL AND level IN ("DEBUG", "INFO");
+```
