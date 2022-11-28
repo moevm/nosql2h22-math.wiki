@@ -558,12 +558,16 @@ $+ 12 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} \cdot N_{attempts} + 2
 ```sql
 SELECT task_text FROM Task JOIN Pupil ON Pupil.id = Task.pupil_id WHERE pupil_id = @id AND status = "PRG";
 ```
+Запросы: 1
+Задействованные отношения: 2
 
 ### Вставка попытки решения:
 ```sql
 INSERT INTO Solution (task_id, answer, verdict)
 SELECT task_id FROM Task ORDER BY creation_time DESC LIMIT 1, 42, 1;
 ```
+Запросы: 2
+Задействованные отношения: 2
 
 ### Создание нового задания (@now – текущее время; @deadline – отметка времени дедлайна):
 ```sql
@@ -574,11 +578,15 @@ INSERT INTO Homework_section (homework_id, count, addition_enabled, subtraction_
 SELECT id FROM Homework WHERE creation_time = @now AND deadline = @deadline ORDER BY id DESC LIMIT 1,
 20, 0, 1, 1, 0;
 ```
+Запросы: 3
+Задействованные отношения: 2
 
 ### Получение всех учеников класса (@id = id класса):
 ```sql
 SELECT * FROM User JOIN Pupil ON User.id = Pupil.user_id WHERE class_id = @id;
 ```
+Запросы: 1
+Задействованные отношения: 2
 
 ### Удаление класса (@id = id класса):
 ```sql
@@ -593,14 +601,23 @@ WHERE id NOT IN
 (SELECT DISTINCT Homework.id FROM
 Homework JOIN Homework_to_class ON Homework.id = Homework_to_class.homework_id);
 ```
+Запросы: 3
+Задействованные отношения: 4
 
-### Получение примеров, решённых во время активности задания(@id = id задания):
+### Получение примеров, решённых во время активности задания (@id = id задания):
 ```sql
 SELECT * FROM Task
-JOIN Solution 
-ON Task.id = Solution.task_id JOIN Homework_section_to_solution ON Homework_section_to_solution.solution_id = Solution.id JOIN Homework_section ON Homework_section_to_solution.section_id = Homework_section.id JOIN Homework ON Homework_section.homework_id = Homework.id
-WHERE Homework.id = @id AND DATEDIFF(millisecond, Solution.submission_time, Homework.deadline) < 0 AND DATEDIFF(millisecond, Solution.submission_time, Homework.creation_date) > 0 AND Solution.verdict = "PASS";
+    JOIN Solution ON Task.id = Solution.task_id 
+    JOIN Homework_section_to_solution ON Homework_section_to_solution.solution_id = Solution.id 
+    JOIN Homework_section ON Homework_section_to_solution.section_id = Homework_section.id 
+    JOIN Homework ON Homework_section.homework_id = Homework.id
+WHERE Homework.id = @id 
+    AND DATEDIFF(millisecond, Solution.submission_time, Homework.deadline) < 0 
+    AND DATEDIFF(millisecond, Solution.submission_time, Homework.creation_date) > 0 
+    AND Solution.verdict = "PASS";
 ```
+Запросы: 1
+Задействованные отношения: 5
 
 ### Создание нового пользователя (Ученик):
 ```sql
@@ -609,6 +626,8 @@ INSERT INTO User (email, password, first_name, last_name) VALUES ("john.doe@exam
 INSERT INTO Pupil (user_id)
 SELECT id FROM User WHERE email = "john.doe@example.com" AND password = "2dfd511684ac00b8" AND first_name = "John" AND last_name = "Doe" ORDER BY id DESC LIMIT 1;
 ```
+Запросы: 3
+Задействованные отношения: 2
 
 ### Создание нового пользователя (Учитель):
 ```sql
@@ -617,11 +636,15 @@ INSERT INTO User (email, password, first_name, last_name) VALUES ("john.doe@exam
 INSERT INTO Teacher (user_id)
 SELECT id FROM User WHERE email = "john.doe@example.com" AND password = "2dfd511684ac00b8" AND first_name = "John" AND last_name = "Doe" ORDER BY id DESC LIMIT 1;
 ```
+Запросы: 3
+Задействованные отношения: 2
 
 ### Получение пользователя по адресу почты (@email – почтовый адрес):
 ```sql
 SELECT * FROM User where email = @email;
 ```
+Запросы: 1
+Задействованные отношения: 1
 
 ### Добавление ученика в класс (@class – id класса, @pupil – id ученика):
 ```sql
@@ -629,21 +652,42 @@ UPDATE Pupil
 SET class_id = @class
 WHERE id = @pupil;
 ```
+Запросы: 1
+Задействованные отношения: 1
 
 ### Получение истории действий пользователя (@id - id пользователя):
 ```sql
 SELECT * FROM Log
 WHERE user_id = @id;
 ```
+Запросы: 1
+Задействованные отношения: 1
 
 ### Получение истории действий всех пользователей:
 ```sql
 SELECT * FROM Log
 WHERE user_id IS NOT NULL;
 ```
+Запросы: 1
+Задействованные отношения: 1
 
 ### Фильтрация системных логов по уровням логирования ("DEBUG", "INFO"):
 ```sql
 SELECT * FROM Log
 WHERE user_id IS NULL AND level IN ("DEBUG", "INFO");
 ```
+Запросы: 1
+Задействованные отношения: 1
+
+# Сравнение моделей
+Размер SQL и NoSQL моделей зависит от объёма входных данных схожим образом ‒ при увеличении количества отдельно взятых сущностей объём базы данных увеличивается линейно. Если допустить рассмотренное [соотношение](https://github.com/moevm/nosql2h22-math/wiki/Data-Model#%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8) количества разных сущностей, то:
+* Нереляционная база данных занимает $130177 \cdot N_{classes} + 22800$ байт;
+* Реляционная база данных занимает $110040 \cdot N_{classes} + 26700$ байт,
+
+где $N_{classes}$ ‒ количество классов. Соответственно, при равном количестве классов и фиксированном отношении прочих сущностей реляционная БД занимает меньше места. При этом избыточность нереляционной БД в тех же условиях меньше.
+
+Для описанных сценариев использования число задействованных при запросе к реляционной БД коллекций не меньше, чем число задействованных коллекций нереляционной БД  для тех же сценариев использования. Реляционная БД также задействует рекордное число коллекций ‒ пять ‒ при реализации сценария "Получение примеров, решённых во время активности задания". 
+
+По количеству необходимых для реализации сценария запросов сложно выделить превосходящую схему: для некоторых сценариев использования количество запросов в реляционную и нереляционную БД одинаково, где-то по этому показателю выигрывает реляционная БД, где-то ‒ нереляционная. Однако нереляционная БД включает дополнительную серверную логику между запросами в некоторых сценариях (яркий пример: `if` в [сценарии удаления класса](https://github.com/moevm/nosql2h22-math/wiki/Data-Model#%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0).)
+
+Однозначный вывод о превосходстве одной БД над другой сделать сложно: на примерах выше лишь подтверждается классическое соотношение ‒ документо-ориентированные базы данных занимают больше места, но быстрее ищут данные; но даже эти различия выражены не очень ярко. Возможно, в таком случае для выбора схемы хранения данных стоит использовать следующее соображение: если специализированный подход не даёт выраженного преимущества, возможно, стоит использовать универсальный подход. Таким образом, для предполагаемой структуры данных из представленных схем предположительно лучше подойдёт реляционная.
