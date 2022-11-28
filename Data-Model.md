@@ -541,4 +541,8 @@ const result = await schema.logs.find({'level': {$in: filter}})
 
 Фактический объём всей БД равен 
 $164 \cdot N_{members} \cdot N_{classes} + 12 \cdot N_{members} \cdot N_{classes} + 8 \cdot N_{teachers} + 38 \cdot N_{classes} + 20 \cdot N_{classes} \cdot N_{homeworks} + 12 \cdot N_{classes} \cdot N_{homeworks} + 16 \cdot N_{classes} \cdot N_{homeworks} \cdot N_{tasks_h} + $
-$+ 45 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} + 21 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} \cdot N_{attempts} + 12 \cdot N_{classes} \cdot N_{homeworks} \cdot N_{tasks_h} + 267 \cdot N_{history} + 267 \cdot N_{logs}$
+$+ 45 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} + 21 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} \cdot N_{attempts} + 12 \cdot N_{classes} \cdot N_{homeworks} \cdot N_{tasks_h} + 267 \cdot N_{history} \cdot N_{members} \cdot n_{classes} + 267 \cdot N_{logs}$ байт. С учётом предполагаемых соотношений переменных размер БД равен $110040 \cdot N_{classes} + 26700$ байт.
+
+Чистый объём БД равен
+$160 \cdot N_{members} \cdot N_{classes} + 30 \cdot N_{classes} + 16 \cdot N_{classes} \cdot N_{homeworks} + 8 \cdot N_{classes} \cdot N_{homeworks} \cdot N_{tasks_h} + 37 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} +$
+$+ 12 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} \cdot N_{attempts} + 259 \cdot N_{history} \cdot N_{members} \cdot n_{classes} + 259 \cdot N_{logs}$ байт. С учётом предполагаемых соотношений переменных размер БД равен $98830 \cdot N_{classes} + 25900$ байт.
