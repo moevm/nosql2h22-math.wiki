@@ -72,7 +72,7 @@
 ### Описание типов связей
 User и Class имеют тип связи "многие ко многим". У пользователя может как ни состоять в классе (например, если он только зарегистрировался) или, если пользователь является учителем, состоять в нескольких классах.
 
-User и Task имеют тип связи "один ко многим". Задача обязательно принадлежит только одному пользователю, а к пользователю может относиться как одна задача (если он ещё не решал задачи), так и несколько.
+User и Task имеют тип связи "один ко многим". Задача обязательно принадлежит только одному пользователю, а к пользователю может относиться как ни одной задачи (если он ещё не решал задачи), так и несколько.
 
 Class и Homework имеют тип связи "многие ко многим". Класс может не иметь домашних заданий (если они ни разу не были заданы), или же иметь несколько. В свою очередь домашнее задание может быть задано одному или нескольким классам сразу.
 
@@ -559,6 +559,7 @@ $+ 12 \cdot N_{classes} \cdot N_{members} \cdot N_{tasks} \cdot N_{attempts} + 2
 SELECT task_text FROM Task JOIN Pupil ON Pupil.id = Task.pupil_id WHERE pupil_id = @id AND status = "PRG";
 ```
 Запросы: 1
+
 Задействованные отношения: 2
 
 ### Вставка попытки решения:
@@ -567,6 +568,7 @@ INSERT INTO Solution (task_id, answer, verdict)
 SELECT task_id FROM Task ORDER BY creation_time DESC LIMIT 1, 42, 1;
 ```
 Запросы: 2
+
 Задействованные отношения: 2
 
 ### Создание нового задания (@now – текущее время; @deadline – отметка времени дедлайна):
@@ -579,6 +581,7 @@ SELECT id FROM Homework WHERE creation_time = @now AND deadline = @deadline ORDE
 20, 0, 1, 1, 0;
 ```
 Запросы: 3
+
 Задействованные отношения: 2
 
 ### Получение всех учеников класса (@id = id класса):
@@ -586,6 +589,7 @@ SELECT id FROM Homework WHERE creation_time = @now AND deadline = @deadline ORDE
 SELECT * FROM User JOIN Pupil ON User.id = Pupil.user_id WHERE class_id = @id;
 ```
 Запросы: 1
+
 Задействованные отношения: 2
 
 ### Удаление класса (@id = id класса):
@@ -602,6 +606,7 @@ WHERE id NOT IN
 Homework JOIN Homework_to_class ON Homework.id = Homework_to_class.homework_id);
 ```
 Запросы: 3
+
 Задействованные отношения: 4
 
 ### Получение примеров, решённых во время активности задания (@id = id задания):
@@ -617,6 +622,7 @@ WHERE Homework.id = @id
     AND Solution.verdict = "PASS";
 ```
 Запросы: 1
+
 Задействованные отношения: 5
 
 ### Создание нового пользователя (Ученик):
@@ -627,6 +633,7 @@ INSERT INTO Pupil (user_id)
 SELECT id FROM User WHERE email = "john.doe@example.com" AND password = "2dfd511684ac00b8" AND first_name = "John" AND last_name = "Doe" ORDER BY id DESC LIMIT 1;
 ```
 Запросы: 3
+
 Задействованные отношения: 2
 
 ### Создание нового пользователя (Учитель):
@@ -637,6 +644,7 @@ INSERT INTO Teacher (user_id)
 SELECT id FROM User WHERE email = "john.doe@example.com" AND password = "2dfd511684ac00b8" AND first_name = "John" AND last_name = "Doe" ORDER BY id DESC LIMIT 1;
 ```
 Запросы: 3
+
 Задействованные отношения: 2
 
 ### Получение пользователя по адресу почты (@email – почтовый адрес):
@@ -644,6 +652,7 @@ SELECT id FROM User WHERE email = "john.doe@example.com" AND password = "2dfd511
 SELECT * FROM User where email = @email;
 ```
 Запросы: 1
+
 Задействованные отношения: 1
 
 ### Добавление ученика в класс (@class – id класса, @pupil – id ученика):
@@ -653,6 +662,7 @@ SET class_id = @class
 WHERE id = @pupil;
 ```
 Запросы: 1
+
 Задействованные отношения: 1
 
 ### Получение истории действий пользователя (@id - id пользователя):
@@ -661,6 +671,7 @@ SELECT * FROM Log
 WHERE user_id = @id;
 ```
 Запросы: 1
+
 Задействованные отношения: 1
 
 ### Получение истории действий всех пользователей:
@@ -669,6 +680,7 @@ SELECT * FROM Log
 WHERE user_id IS NOT NULL;
 ```
 Запросы: 1
+
 Задействованные отношения: 1
 
 ### Фильтрация системных логов по уровням логирования ("DEBUG", "INFO"):
@@ -677,6 +689,7 @@ SELECT * FROM Log
 WHERE user_id IS NULL AND level IN ("DEBUG", "INFO");
 ```
 Запросы: 1
+
 Задействованные отношения: 1
 
 # Сравнение моделей
